@@ -2,13 +2,14 @@ import { Feather } from '@expo/vector-icons';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import { router } from 'expo-router';
 
 
 const ATALHOS = [
-  { rotulo: 'Despesa', icone: 'minus' },
-  { rotulo: 'Receita', icone: 'plus' },
-  { rotulo: 'Relatório', icone: 'bar-chart-2' },
-  { rotulo: 'Meta', icone: 'target' },
+  { rotulo: 'Despesa', icone: 'minus', destino: '/despesas' },
+  { rotulo: 'Receita', icone: 'plus', destino: '/despesas' },
+  { rotulo: 'Relatório', icone: 'bar-chart-2', destino: '/relatorio' },
+  { rotulo: 'Meta', icone: 'target', destino: '/relatorio' },
 ] as const;
 
 const DESPESAS = [
@@ -53,6 +54,7 @@ export default function Home() {
           </View>
 
           <Pressable
+          
             onPress={() => setOcultos(!ocultos)}
             className="h-12 w-12 items-center justify-center rounded-full bg-white/15"
           >
@@ -64,7 +66,7 @@ export default function Home() {
         </View>
       </View>
 
-      {/* passo 2 entra aqui */}
+      
 
             {/* ===== 2. Cartão do saldo ===== */}
       <View className="mx-5 -mt-24 rounded-3xl bg-white p-5 shadow-sm">
@@ -118,7 +120,11 @@ export default function Home() {
             {/* ===== 4. Atalhos ===== */}
       <View className="mt-6 flex-row justify-around px-3">
         {ATALHOS.map((atalho) => (
-          <Pressable key={atalho.rotulo} className="items-center">
+          <Pressable
+            key={atalho.rotulo}
+            onPress={() => router.push(atalho.destino)}
+            className="items-center"
+          >
             <View className="h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm">
               <Feather name={atalho.icone} size={24} color="#820AD1" />
             </View>
@@ -131,7 +137,7 @@ export default function Home() {
       <View className="mt-8 px-5 pb-10">
         <View className="mb-3 flex-row items-center justify-between">
           <Text className="text-xl font-bold text-texto">Últimas despesas</Text>
-          <Pressable>
+                    <Pressable onPress={() => router.push('/despesas')}>
             <Text className="text-base font-semibold text-roxo">Ver todas</Text>
           </Pressable>
         </View>
