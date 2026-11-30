@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useState } from 'react';
 
 
 const ATALHOS = [
@@ -23,7 +24,16 @@ const DESPESAS = [
 
 
 export default function Home() {
+
+
+
+
   const insets = useSafeAreaInsets();
+  const [ocultos, setOcultos] = useState(false);
+
+   function mostrar(valor: string) {
+    return ocultos ? 'R$ ••••' : valor;
+  }
 
   return (
     <ScrollView className="flex-1 bg-fundo">
@@ -42,11 +52,14 @@ export default function Home() {
             <Text className="text-xl font-bold text-white">Randerson</Text>
           </View>
 
-          <Pressable className="h-12 w-12 items-center justify-center rounded-full bg-white/15">
-            <Feather name="eye" size={22} color="#FFFFFF" />
-          </Pressable>
-          <Pressable className="ml-3 h-12 w-12 items-center justify-center rounded-full bg-white/15">
-            <Feather name="bell" size={22} color="#FFFFFF" />
+          <Pressable
+            onPress={() => setOcultos(!ocultos)}
+            className="h-12 w-12 items-center justify-center rounded-full bg-white/15"
+          >
+            {/* O ícone também muda conforme o estado:
+                valores escondidos -> olho riscado ('eye-off')
+                valores aparecendo -> olho normal ('eye') */}
+            <Feather name={ocultos ? 'eye-off' : 'eye'} size={22} color="#FFFFFF" />
           </Pressable>
         </View>
       </View>
@@ -62,7 +75,9 @@ export default function Home() {
           </View>
         </View>
 
-        <Text className="mt-2 text-4xl font-extrabold text-texto">R$ 1.240,50</Text>
+                <Text className="mt-2 text-4xl font-extrabold text-texto">
+          {mostrar('R$ 1.240,50')}
+        </Text>
 
         <View className="mt-4 flex-row gap-3">
           <View className="flex-1 rounded-2xl bg-fundo p-3">
@@ -70,7 +85,9 @@ export default function Home() {
               <Feather name="arrow-up" size={14} color="#0F7A4D" />
               <Text className="text-sm text-apoio">Entrou</Text>
             </View>
-            <Text className="mt-1 text-lg font-bold text-receita">R$ 3.800,00</Text>
+                        <Text className="mt-1 text-lg font-bold text-receita">
+              {mostrar('R$ 3.800,00')}
+            </Text>
           </View>
 
           <View className="flex-1 rounded-2xl bg-fundo p-3">
@@ -78,13 +95,17 @@ export default function Home() {
               <Feather name="arrow-down" size={14} color="#C2410C" />
               <Text className="text-sm text-apoio">Saiu</Text>
             </View>
-            <Text className="mt-1 text-lg font-bold text-despesa">R$ 2.559,50</Text>
+                        <Text className="mt-1 text-lg font-bold text-despesa">
+              {mostrar('R$ 2.559,50')}
+            </Text>
           </View>
         </View>
 
                 <View className="mt-4">
           <View className="mb-2 flex-row justify-between">
-            <Text className="text-sm text-apoio">Meta do mês: R$ 3.000,00</Text>
+                        <Text className="text-sm text-apoio">
+              Meta do mês: {mostrar('R$ 3.000,00')}
+            </Text>
             <Text className="text-sm font-bold text-roxo">85%</Text>
           </View>
 
@@ -135,11 +156,12 @@ export default function Home() {
                 </Text>
               </View>
 
-              <Text className="text-base font-bold text-texto">− {d.valor}</Text>
+                            <Text className="text-base font-bold text-texto">- {mostrar(d.valor)}</Text>
             </View>
           ))}
         </View>
       </View>
+      
       
     </ScrollView>
   );
