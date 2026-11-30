@@ -1,31 +1,36 @@
-import { Link, Tabs } from 'expo-router';
-
-import { HeaderButton } from '../../components/HeaderButton';
-import { TabBarIcon } from '../../components/TabBarIcon';
+import { Feather } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: 'black',
-      }}>
+        headerShown: false,
+        tabBarActiveTintColor: '#820AD1',
+        tabBarInactiveTintColor: '#6B6380',
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <HeaderButton />
-            </Link>
-          ),
+          title: 'Início',
+          tabBarIcon: ({ color, size }) => <Feather name="home" color={color} size={size} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="despesas"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Despesas',
+          tabBarIcon: ({ color, size }) => <Feather name="list" color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="relatorio"
+        options={{
+          title: 'Relatório',
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="bar-chart-2" color={color} size={size} />
+          ),
         }}
       />
     </Tabs>
