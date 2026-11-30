@@ -14,14 +14,14 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Início',
-          tabBarIcon: ({ color, size }) => <Feather name="home" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Feather name="home" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
         name="despesas"
         options={{
           title: 'Despesas',
-          tabBarIcon: ({ color, size }) => <Feather name="list" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Feather name="list" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
@@ -29,7 +29,7 @@ export default function TabLayout() {
         options={{
           title: 'Relatório',
           tabBarIcon: ({ color, size }) => (
-            <Feather name="bar-chart-2" color={color} size={size} />
+            <Feather name="bar-chart-2" color={color as string} size={size} />
           ),
         }}
       />
