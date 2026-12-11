@@ -11,3 +11,4 @@ export type CategoriaId =
     categoria: CategoriaId;
     data: string; /** formato 'AAAA-MM-DD, ex: '2026-11-24' */
 }
+export type NovaTransacao = Omit<Transacao, 'id'>;
